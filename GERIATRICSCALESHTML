@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GERIATRICSCALES</title>
+    <!-- Incluye el CDN de Tailwind CSS para el estilo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importa la fuente Inter de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para el spinner de carga */
+        .spinner {
+            border-top-color: currentColor;
+            animation: spinner 1s linear infinite;
+        }
+        @keyframes spinner {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 dark:from-gray-950 dark:via-blue-950 dark:to-indigo-950 p-4 sm:p-8 text-gray-900 dark:text-gray-100">
+
+    <div class="max-w-5xl mx-auto bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 sm:p-10 transition-all duration-300">
+        <header class="text-center mb-12">
+            <h1 class="text-5xl sm:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-2">
+                GERIATRICSCALES
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-600 dark:text-gray-400 font-light">
+                Genera un informe detallado de evaluación geriátrica
+            </p>
+        </header>
+
+        <main class="space-y-10">
+            <!-- Sección de Datos del Paciente -->
+            <div id="datos_paciente" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 1 – DATOS DEL PACIENTE</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Proporcione la información demográfica y de identificación del paciente.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Nombre completo</label>
+                        <input type="text" id="datos_paciente_nombre" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Edad</label>
+                        <input type="number" id="datos_paciente_edad" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Sexo</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="datos_paciente_sexo" value="Hombre" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Hombre</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="datos_paciente_sexo" value="Mujer" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Mujer</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="datos_paciente_sexo" value="Prefiere no decirlo" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Prefiere no decirlo</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="datos_paciente_sexo" value="Otro" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Otro</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Fecha de evaluación</label>
+                        <input type="date" id="datos_paciente_fecha" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">ID de Historia Clínica</label>
+                        <input type="text" id="datos_paciente_id" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección del Índice de Katz -->
+            <div id="katz" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 2 – ÍNDICE DE KATZ (ABVD)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Evalúa la independencia en las Actividades Básicas de la Vida Diaria (ABVD). Puntuación: 1 punto por independencia, 0 por dependencia.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Baño</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_baño" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_baño" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Vestirse</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_vestirse" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_vestirse" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Uso del inodoro</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_uso_inodoro" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_uso_inodoro" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Transferencias</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_transferencias" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_transferencias" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Continencia</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_continencia" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_continencia" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Alimentación</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_alimentacion" value="Independiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Independiente</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="katz_alimentacion" value="Dependiente" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Dependiente</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de la Escala de Barthel -->
+            <div id="barthel" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 3 – ESCALA DE BARTHEL (AVDI)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Mide la capacidad para realizar 10 actividades básicas. Puntuación de 0 a 100.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Comer</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_comer" value="0 (Totalmente dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Totalmente dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_comer" value="5 (Necesita ayuda para cortar, etc.)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Necesita ayuda para cortar, etc.)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_comer" value="10 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- El resto de las preguntas de Barthel se agregarían aquí, siguiendo el mismo patrón -->
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Lavarse</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_lavarse" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_lavarse" value="5 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Vestirse</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_vestirse" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_vestirse" value="5 (Necesita ayuda)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Necesita ayuda)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_vestirse" value="10 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Arreglarse</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_arreglarse" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_arreglarse" value="5 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Deposición</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deposicion" value="0 (Incontinente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Incontinente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deposicion" value="5 (Accidente ocasional)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Accidente ocasional)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deposicion" value="10 (Continente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Continente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Micción</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_miccion" value="0 (Incontinente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Incontinente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_miccion" value="5 (Accidente ocasional)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Accidente ocasional)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_miccion" value="10 (Continente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Continente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Uso del inodoro</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_uso_inodoro" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_uso_inodoro" value="5 (Necesita ayuda)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Necesita ayuda)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_uso_inodoro" value="10 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Transferencia</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_transferencia" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_transferencia" value="5 (Necesita mucha ayuda)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Necesita mucha ayuda)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_transferencia" value="10 (Necesita poca ayuda)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Necesita poca ayuda)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_transferencia" value="15 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">15 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Deambular</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deambular" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deambular" value="5 (Silla de ruedas)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Silla de ruedas)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deambular" value="10 (Andador)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Andador)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_deambular" value="15 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">15 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Escalones</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_escalones" value="0 (Dependiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">0 (Dependiente)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_escalones" value="5 (Necesita ayuda)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">5 (Necesita ayuda)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="barthel_escalones" value="10 (Independiente)" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">10 (Independiente)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de la Escala de Lawton y Brody -->
+            <div id="lawton_brody" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 4 – ESCALA DE LAWTON Y BRODY (AIVD)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Evalúa la independencia en Actividades Instrumentales de la Vida Diaria (AIVD). Puntuación de 0 (dependiente) a 8 (independiente).</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Capacidad para usar el teléfono</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_telefono" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_telefono" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Compras</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_compras" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_compras" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Preparación de la comida</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_preparar_comida" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_preparar_comida" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Cuidado de la casa</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_cuidado_casa" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_cuidado_casa" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Lavandería</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_lavanderia" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_lavanderia" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Medios de transporte</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_transporte" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_transporte" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Manejo de la medicación</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_medicacion" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_medicacion" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Manejo de finanzas</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_finanzas" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="lawton_brody_finanzas" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección del Mini-Examen del Estado Mental (MMSE) -->
+            <div id="mmse" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 5 – MINI-EXAMEN DEL ESTADO MENTAL (MMSE)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Evalúa la orientación, atención, memoria, lenguaje y habilidad visoespacial. Puntuación de 0 a 30.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Qué día de la semana es hoy? (Puntuación 0-5)</label>
+                        <input type="number" id="mmse_orientacion_tiempo" min="0" max="5" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿En qué lugar nos encontramos? (Puntuación 0-5)</label>
+                        <input type="number" id="mmse_orientacion_lugar" min="0" max="5" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Fijación de 3 palabras (Puntuación 0-3)</label>
+                        <input type="number" id="mmse_fijacion" min="0" max="3" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Atención y cálculo (Puntuación 0-5)</label>
+                        <input type="number" id="mmse_atencion" min="0" max="5" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Memoria diferida de 3 palabras (Puntuación 0-3)</label>
+                        <input type="number" id="mmse_memoria" min="0" max="3" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Nominación (reloj y bolígrafo) (Puntuación 0-2)</label>
+                        <input type="number" id="mmse_nominacion" min="0" max="2" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Repetición (Puntuación 0-1)</label>
+                        <input type="number" id="mmse_repeticion" min="0" max="1" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Comprensión (Puntuación 0-3)</label>
+                        <input type="number" id="mmse_comprension" min="0" max="3" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Lectura (Puntuación 0-1)</label>
+                        <input type="number" id="mmse_lectura" min="0" max="1" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Escritura (Puntuación 0-1)</label>
+                        <input type="number" id="mmse_escritura" min="0" max="1" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Dibujo (Puntuación 0-1)</label>
+                        <input type="number" id="mmse_dibujo" min="0" max="1" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de la Escala de Depresión Geriátrica (GDS) -->
+            <div id="gds" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 6 – ESCALA DE DEPRESIÓN GERIÁTRICA (GDS)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Evalúa el estado de ánimo en adultos mayores. Puntuación de 0 a 15.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Está básicamente satisfecho/a con su vida?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_satisfaccion" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_satisfaccion" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Resto de las preguntas de GDS -->
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Ha abandonado muchas de sus actividades e intereses?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_actividades" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_actividades" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Siente que su vida está vacía?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_vacio" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_vacio" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente a menudo aburrido/a?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_aburrimiento" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_aburrimiento" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Tiene a menudo la sensación de que su vida no tiene esperanza?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_esperanza" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_esperanza" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se encuentra a menudo de buen humor?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_buen_humor" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_buen_humor" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente indefenso/a y desamparado/a?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_tristeza" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_tristeza" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente con más energía que de costumbre?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_energia" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_energia" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se considera que está en su mejor momento?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_mejor_momento" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_mejor_momento" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Cree que tiene más problemas de memoria que la mayoría de la gente?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_problemas_memoria" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_problemas_memoria" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Cree que su vida es maravillosa?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_vida_maravillosa" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_vida_maravillosa" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente útil y necesario/a?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_util" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_util" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente cansado/a sin razón?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_cansado" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_cansado" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Cree que su vida es interesante?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_interesante" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_interesante" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">¿Se siente esperanzado/a por el futuro?</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_esperanzador" value="Sí" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">Sí</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer p-2 bg-purple-50 rounded-full dark:bg-purple-900 transition-colors duration-200">
+                                <input type="radio" name="gds_esperanzador" value="No" class="form-radio text-purple-600 focus:ring-purple-500">
+                                <span class="ml-2 text-gray-700 dark:text-gray-300 font-medium">No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección del Test Timed Up and Go (TUG) -->
+            <div id="tug" class="scale-section bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600 transform transition-transform duration-300 hover:scale-[1.01] hover:shadow-xl">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Sección 7 – TEST TIMED UP AND GO (TUG)</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Mide el tiempo en segundos que tarda el paciente en levantarse de una silla, caminar 3 metros, girar, regresar y sentarse. Un tiempo > 14 segundos indica alto riesgo de caídas.</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg shadow-inner">
+                        <label class="block text-md font-medium text-gray-900 dark:text-gray-100 mb-1">Tiempo en segundos para completar la prueba TUG</label>
+                        <input type="number" id="tug_tiempo" min="0" class="w-full mt-1 p-3 bg-gray-50 border border-gray-300 rounded-lg shadow-inner focus:outline-none focus:ring-4 focus:ring-purple-300 transition duration-300 ease-in-out dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-12">
+                <button id="generate-btn" class="flex items-center px-10 py-4 text-xl font-bold rounded-full shadow-lg transition-all duration-300 transform bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:scale-105 hover:shadow-xl">
+                    Generar Reporte ✨
+                </button>
+            </div>
+
+            <!-- Contenedor para el reporte generado -->
+            <div id="report-container" class="hidden mt-12 p-8 bg-blue-50 dark:bg-blue-900 rounded-3xl shadow-xl border border-blue-200 dark:border-blue-700">
+                <h2 class="text-3xl font-extrabold text-blue-800 dark:text-blue-200 mb-6">Reporte de Evaluación</h2>
+                <div class="overflow-x-auto rounded-lg shadow-md mb-8">
+                    <table class="min-w-full bg-white dark:bg-gray-800">
+                        <thead class="bg-gradient-to-r from-blue-500 to-purple-500 text-left text-white font-semibold">
+                            <tr>
+                                <th class="py-4 px-6">Escala</th>
+                                <th class="py-4 px-6">Puntuación</th>
+                                <th class="py-4 px-6">Interpretación</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Las filas del reporte se inyectarán aquí por JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="llm-report-section" class="mt-8 p-6 bg-blue-100 dark:bg-blue-800 rounded-xl shadow-inner border border-blue-300 dark:border-blue-700 hidden">
+                    <h3 class="text-2xl font-bold text-blue-900 dark:text-blue-100 mb-4">Análisis del Modelo de Lenguaje</h3>
+                    <div id="llm-report-content" class="text-gray-700 dark:text-gray-300">
+                        <!-- El resumen y las recomendaciones del LLM se inyectarán aquí -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contenedor para mensajes de error o alerta -->
+            <div id="message-container" class="mt-4 text-center text-red-600 font-semibold hidden"></div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const generateBtn = document.getElementById('generate-btn');
+            const reportContainer = document.getElementById('report-container');
+            const reportTableBody = document.getElementById('report-table-body');
+            const llmReportSection = document.getElementById('llm-report-section');
+            const llmReportContent = document.getElementById('llm-report-content');
+            const messageContainer = document.getElementById('message-container');
+
+            const scalesConfig = [
+                {
+                    id: 'katz',
+                    title: 'Índice de Katz',
+                    questions: ['katz_baño', 'katz_vestirse', 'katz_uso_inodoro', 'katz_transferencias', 'katz_continencia', 'katz_alimentacion'],
+                    getScore: (answers) => {
+                        return answers.filter(q => q.value === 'Independiente').length;
+                    },
+                    getInterpretation: (score) => {
+                        if (score === 6) return 'A: Independencia en las 6 funciones';
+                        if (score === 5) return 'B: Independencia en 5 funciones';
+                        if (score >= 2 && score <= 4) return 'C-F: Dependencia en 2 a 4 funciones';
+                        if (score === 1) return 'G: Dependencia en todas las funciones';
+                        return 'Dependencia total';
+                    }
+                },
+                {
+                    id: 'barthel',
+                    title: 'Escala de Barthel',
+                    questions: [
+                        { id: 'barthel_comer', map: { '0 (Totalmente dependiente)': 0, '5 (Necesita ayuda para cortar, etc.)': 5, '10 (Independiente)': 10 } },
+                        { id: 'barthel_lavarse', map: { '0 (Dependiente)': 0, '5 (Independiente)': 5 } },
+                        { id: 'barthel_vestirse', map: { '0 (Dependiente)': 0, '5 (Necesita ayuda)': 5, '10 (Independiente)': 10 } },
+                        { id: 'barthel_arreglarse', map: { '0 (Dependiente)': 0, '5 (Independiente)': 5 } },
+                        { id: 'barthel_deposicion', map: { '0 (Incontinente)': 0, '5 (Accidente ocasional)': 5, '10 (Continente)': 10 } },
+                        { id: 'barthel_miccion', map: { '0 (Incontinente)': 0, '5 (Accidente ocasional)': 5, '10 (Continente)': 10 } },
+                        { id: 'barthel_uso_inodoro', map: { '0 (Dependiente)': 0, '5 (Necesita ayuda)': 5, '10 (Independiente)': 10 } },
+                        { id: 'barthel_transferencia', map: { '0 (Dependiente)': 0, '5 (Necesita mucha ayuda)': 5, '10 (Necesita poca ayuda)': 10, '15 (Independiente)': 15 } },
+                        { id: 'barthel_deambular', map: { '0 (Dependiente)': 0, '5 (Silla de ruedas)': 5, '10 (Andador)': 10, '15 (Independiente)': 15 } },
+                        { id: 'barthel_escalones', map: { '0 (Dependiente)': 0, '5 (Necesita ayuda)': 5, '10 (Independiente)': 10 } },
+                    ],
+                    getScore: (answers) => {
+                        return answers.reduce((sum, q) => sum + (q.map[q.value] || 0), 0);
+                    },
+                    getInterpretation: (score) => {
+                        if (score >= 100) return 'Independencia total (100)';
+                        if (score >= 60) return 'Dependencia leve (60-99)';
+                        if (score >= 40) return 'Dependencia moderada (40-59)';
+                        if (score >= 20) return 'Dependencia grave (20-39)';
+                        return 'Dependencia total (0-20)';
+                    }
+                },
+                {
+                    id: 'lawton_brody',
+                    title: 'Escala de Lawton y Brody',
+                    questions: ['lawton_brody_telefono', 'lawton_brody_compras', 'lawton_brody_preparar_comida', 'lawton_brody_cuidado_casa', 'lawton_brody_lavanderia', 'lawton_brody_transporte', 'lawton_brody_medicacion', 'lawton_brody_finanzas'],
+                    getScore: (answers) => {
+                        return answers.filter(q => q.value === 'Sí').length;
+                    },
+                    getInterpretation: (score) => {
+                        if (score >= 7) return 'Independencia en AIVD (7-8)';
+                        if (score >= 5) return 'Dependencia leve (5-6)';
+                        return 'Alto grado de dependencia instrumental (0-4)';
+                    }
+                },
+                {
+                    id: 'mmse',
+                    title: 'Mini-Examen del Estado Mental (MMSE)',
+                    questions: ['mmse_orientacion_tiempo', 'mmse_orientacion_lugar', 'mmse_fijacion', 'mmse_atencion', 'mmse_memoria', 'mmse_nominacion', 'mmse_repeticion', 'mmse_comprension', 'mmse_lectura', 'mmse_escritura', 'mmse_dibujo'],
+                    getScore: (answers) => {
+                        return answers.reduce((sum, q) => sum + (parseInt(q.value, 10) || 0), 0);
+                    },
+                    getInterpretation: (score) => {
+                        if (score >= 27) return 'Normal (sin deterioro cognitivo) (27-30)';
+                        if (score >= 20) return 'Deterioro cognitivo leve (20-26)';
+                        if (score >= 10) return 'Deterioro cognitivo moderado (10-19)';
+                        return 'Deterioro cognitivo severo (0-9)';
+                    }
+                },
+                {
+                    id: 'gds',
+                    title: 'Escala de Depresión Geriátrica (GDS)',
+                    questions: [
+                        { id: 'gds_satisfaccion', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_actividades', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_vacio', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_aburrimiento', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_esperanza', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_buen_humor', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_tristeza', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_energia', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_mejor_momento', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_problemas_memoria', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_vida_maravillosa', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_util', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_cansado', score_map: { 'Sí': 1, 'No': 0 } },
+                        { id: 'gds_interesante', score_map: { 'Sí': 0, 'No': 1 } },
+                        { id: 'gds_esperanzador', score_map: { 'Sí': 0, 'No': 1 } },
+                    ],
+                    getScore: (answers) => {
+                        return answers.reduce((sum, q) => sum + (q.score_map[q.value] || 0), 0);
+                    },
+                    getInterpretation: (score) => {
+                        if (score >= 6) return 'Depresión moderada a severa (6-15)';
+                        if (score >= 4) return 'Depresión leve (4-5)';
+                        return 'Normal (0-3)';
+                    }
+                },
+                {
+                    id: 'tug',
+                    title: 'Test Timed Up and Go',
+                    questions: ['tug_tiempo'],
+                    getScore: (answers) => {
+                        return parseInt(answers[0].value, 10);
+                    },
+                    getInterpretation: (score) => {
+                        if (isNaN(score)) return 'Sin datos';
+                        if (score > 14) return 'Alto riesgo de caídas';
+                        return 'Riesgo bajo de caídas';
+                    }
+                }
+            ];
+            
+            // Función para obtener los valores de los formularios
+            const getFormData = () => {
+                const data = {};
+                document.querySelectorAll('input, select, textarea').forEach(input => {
+                    const id = input.id || input.name;
+                    if (input.type === 'radio' && !input.checked) {
+                        return; // Salta si no está seleccionado
+                    }
+                    data[id] = input.value;
+                });
+                return data;
+            };
+
+            // Función para renderizar el reporte en la tabla
+            const renderReportTable = (results) => {
+                reportTableBody.innerHTML = ''; // Limpia la tabla
+                results.forEach((result, index) => {
+                    const row = document.createElement('tr');
+                    row.className = `border-b border-gray-200 dark:border-gray-700 last:border-b-0 transition-colors duration-200 ${index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-blue-50 dark:bg-blue-900'}`;
+                    row.innerHTML = `
+                        <td class="py-3 px-6">${result.scale}</td>
+                        <td class="py-3 px-6">${result.score}</td>
+                        <td class="py-3 px-6">${result.interpretation}</td>
+                    `;
+                    reportTableBody.appendChild(row);
+                });
+            };
+
+            // Función para manejar el clic del botón de generación
+            generateBtn.addEventListener('click', async () => {
+                const formData = getFormData();
+                messageContainer.textContent = '';
+                messageContainer.classList.add('hidden');
+                
+                // Muestra el spinner y deshabilita el botón
+                generateBtn.innerHTML = `
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Generando...
+                `;
+                generateBtn.disabled = true;
+
+                try {
+                    // Calcula los puntajes e interpretaciones
+                    const calculatedResults = [];
+                    let promptDetails = `Genera un reporte clínico basado en los siguientes resultados de evaluación geriátrica:\n\n`;
+
+                    for (const scale of scalesConfig) {
+                        const answers = scale.questions.map(q => {
+                            const qId = q.id || q;
+                            return { id: qId, value: formData[qId], map: q.map, score_map: q.score_map };
+                        });
+                        const score = scale.getScore(answers);
+                        const interpretation = scale.getInterpretation(score);
+                        calculatedResults.push({ scale: scale.title, score, interpretation });
+                        promptDetails += `* **${scale.title}:** Puntuación: ${score}, Interpretación: ${interpretation}\n`;
+                    }
+                    
+                    // Añade los datos del paciente al prompt
+                    promptDetails += `\nDatos del paciente:\n* Nombre: ${formData['datos_paciente_nombre'] || 'No especificado'}\n* Edad: ${formData['datos_paciente_edad'] || 'No especificado'}\n* Sexo: ${formData['datos_paciente_sexo'] || 'No especificado'}\n* Fecha de evaluación: ${formData['datos_paciente_fecha'] || 'No especificada'}\n* ID: ${formData['datos_paciente_id'] || 'No especificado'}\n\n`;
+                    
+                    promptDetails += `Por favor, elabora un reporte clínico. Incluye un 'resumen' de los hallazgos principales y una lista de 'recomendaciones' sugeridas basadas en estos resultados. Formato JSON.`;
+
+                    // Llama a la API de Gemini
+                    const payload = {
+                        contents: [{ parts: [{ text: promptDetails }] }],
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "OBJECT",
+                                properties: {
+                                    "resumen": { "type": "STRING" },
+                                    "recomendaciones": { "type": "ARRAY", "items": { "type": "STRING" } }
+                                },
+                                "propertyOrdering": ["resumen", "recomendaciones"]
+                            }
+                        }
+                    };
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`Error de la API: ${response.statusText}`);
+                    }
+                    
+                    const result = await response.json();
+                    const llmReport = JSON.parse(result.candidates[0].content.parts[0].text);
+                    
+                    // Renderiza el reporte y los resultados de la IA
+                    renderReportTable(calculatedResults);
+                    llmReportContent.innerHTML = `
+                        <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Resumen de Hallazgos:</p>
+                        <p class="text-gray-700 dark:text-gray-300 whitespace-pre-line">${llmReport.resumen}</p>
+                        <p class="text-lg font-semibold text-gray-800 dark:text-gray-200 mt-4">Recomendaciones Sugeridas:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                            ${llmReport.recomendaciones.map(rec => `<li>${rec}</li>`).join('')}
+                        </ul>
+                    `;
+                    
+                    // Muestra las secciones de reporte
+                    reportContainer.classList.remove('hidden');
+                    llmReportSection.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Error al generar el reporte:', error);
+                    messageContainer.textContent = `Error: ${error.message}. Por favor, inténtelo de nuevo.`;
+                    messageContainer.classList.remove('hidden');
+                } finally {
+                    // Restablece el botón
+                    generateBtn.innerHTML = 'Generar Reporte ✨';
+                    generateBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
